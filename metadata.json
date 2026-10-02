@@ -1,0 +1,7 @@
+{
+  "name": "RouteSetu",
+  "description": "Adaptive eco-tourism planner with real-time crowd intelligence, weather signals, and dynamic load balancing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
