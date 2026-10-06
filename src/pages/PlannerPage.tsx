@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Compass, Sparkles, Check, Calendar, Users, Sliders, Leaf, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
@@ -42,6 +42,13 @@ export const PlannerPage: React.FC<PlannerPageProps> = ({ onPlanGenerated }) => 
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [loadingStep, setLoadingStep] = useState(0);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const completionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    if (completionTimeoutRef.current) clearTimeout(completionTimeoutRef.current);
+  }, []);
 
   const loadingStages = [
     'Analyzing regional destinations...',
@@ -62,16 +69,18 @@ export const PlannerPage: React.FC<PlannerPageProps> = ({ onPlanGenerated }) => 
   };
 
   const handleGenerate = () => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    if (completionTimeoutRef.current) clearTimeout(completionTimeoutRef.current);
     setIsGenerating(true);
     setLoadingStep(0);
 
-    const interval = setInterval(() => {
+    intervalRef.current = setInterval(() => {
       setLoadingStep((prev) => {
         if (prev < loadingStages.length - 1) {
           return prev + 1;
         } else {
-          clearInterval(interval);
-          setTimeout(() => {
+          if (intervalRef.current) clearInterval(intervalRef.current);
+          completionTimeoutRef.current = setTimeout(() => {
             generateNewTrip({
               durationDays,
               travelersCount,

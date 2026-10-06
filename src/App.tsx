@@ -1,20 +1,28 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { NotificationBanner } from './components/NotificationBanner';
 
-import { LandingPage } from './pages/LandingPage';
-import { PlannerPage } from './pages/PlannerPage';
-import { ItineraryPage } from './pages/ItineraryPage';
-import { LiveMapPage } from './pages/LiveMapPage';
-import { CommandCenterPage } from './pages/CommandCenterPage';
-import { SimulatorPage } from './pages/SimulatorPage';
-import { ImpactPage } from './pages/ImpactPage';
-import { SavedTripsPage } from './pages/SavedTripsPage';
-import { AboutPage } from './pages/AboutPage';
-import { DestinationDetailPage } from './pages/DestinationDetailPage';
 import { TripPlan } from './types';
+
+// Keep the initial landing bundle small; map, charts and PDF export are loaded on demand.
+const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })));
+const PlannerPage = lazy(() => import('./pages/PlannerPage').then((m) => ({ default: m.PlannerPage })));
+const ItineraryPage = lazy(() => import('./pages/ItineraryPage').then((m) => ({ default: m.ItineraryPage })));
+const LiveMapPage = lazy(() => import('./pages/LiveMapPage').then((m) => ({ default: m.LiveMapPage })));
+const CommandCenterPage = lazy(() => import('./pages/CommandCenterPage').then((m) => ({ default: m.CommandCenterPage })));
+const SimulatorPage = lazy(() => import('./pages/SimulatorPage').then((m) => ({ default: m.SimulatorPage })));
+const ImpactPage = lazy(() => import('./pages/ImpactPage').then((m) => ({ default: m.ImpactPage })));
+const SavedTripsPage = lazy(() => import('./pages/SavedTripsPage').then((m) => ({ default: m.SavedTripsPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const DestinationDetailPage = lazy(() => import('./pages/DestinationDetailPage').then((m) => ({ default: m.DestinationDetailPage })));
+
+const PageFallback = () => (
+  <div className="min-h-[40vh] flex items-center justify-center text-sm text-stone-600" role="status">
+    Loading RouteSetu…
+  </div>
+);
 
 function MainApp() {
   const [currentTab, setCurrentTab] = useState<string>('landing');
@@ -52,6 +60,7 @@ function MainApp() {
 
       {/* Main Viewport Body */}
       <main className="flex-1">
+        <Suspense fallback={<PageFallback />}>
         {currentTab === 'landing' && (
           <LandingPage
             onNavigate={navigateTab}
@@ -123,6 +132,7 @@ function MainApp() {
             onNavigateToItinerary={() => navigateTab('itinerary')}
           />
         )}
+        </Suspense>
       </main>
 
       {/* Global Footer */}

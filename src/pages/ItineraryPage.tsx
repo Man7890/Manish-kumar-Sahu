@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { 
   Calendar, Clock, MapPin, Compass, Leaf, Share2, Bookmark, Check, 
   ArrowRight, Sparkles, CloudRain, Thermometer, ShieldAlert, AlertTriangle, 
@@ -8,7 +8,6 @@ import { useApp } from '../context/AppContext';
 import { CrowdMeter } from '../components/CrowdMeter';
 import { SmartDiversionCard } from '../components/SmartDiversionCard';
 import { findBestAlternative } from '../services/crowdEngine';
-import { exportElementToPDF } from '../utils/pdfExport';
 import { EcoAchievementBadges } from '../components/EcoAchievementBadges';
 
 interface ItineraryPageProps {
@@ -27,6 +26,16 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
   const [isExportingPDF, setIsExportingPDF] = useState(false);
   const [pdfSuccess, setPdfSuccess] = useState(false);
   const itineraryContainerRef = useRef<HTMLDivElement>(null);
+  const feedbackTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(() => () => {
+    feedbackTimersRef.current.forEach(clearTimeout);
+  }, []);
+
+  const scheduleFeedbackReset = (setter: (value: boolean) => void, delay: number) => {
+    const timer = setTimeout(() => setter(false), delay);
+    feedbackTimersRef.current.push(timer);
+  };
 
   // Group stops by day
   const daysArray = Array.from({ length: currentTrip.durationDays }, (_, i) => i + 1);
@@ -35,7 +44,7 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
   const handleSave = () => {
     saveCurrentTrip();
     setSavedSuccess(true);
-    setTimeout(() => setSavedSuccess(false), 2500);
+    scheduleFeedbackReset(setSavedSuccess, 2500);
   };
 
   const handleShare = () => {
@@ -44,7 +53,7 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
     if (navigator.clipboard) {
       navigator.clipboard.writeText(summary);
       setShareCopied(true);
-      setTimeout(() => setShareCopied(false), 3000);
+      scheduleFeedbackReset(setShareCopied, 3000);
     }
   };
 
@@ -53,10 +62,11 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
     setIsExportingPDF(true);
 
     try {
+      const { exportElementToPDF } = await import('../utils/pdfExport');
       const safeTitle = currentTrip.title.replace(/[^a-zA-Z0-9_-]/g, '_');
       await exportElementToPDF(itineraryContainerRef.current, `RouteSetu_${safeTitle}.pdf`);
       setPdfSuccess(true);
-      setTimeout(() => setPdfSuccess(false), 3000);
+      scheduleFeedbackReset(setPdfSuccess, 3000);
     } catch (err) {
       console.error('Failed to export PDF:', err);
     } finally {
@@ -312,6 +322,8 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
                         src={dest.imageUrl}
                         alt={dest.name}
                         className="w-full h-full object-cover"
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                       />
                       <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-xs text-white px-2.5 py-1 rounded-md text-xs font-mono font-semibold">
@@ -441,4 +453,3 @@ export const ItineraryPage: React.FC<ItineraryPageProps> = ({
     </div>
   );
 };
-

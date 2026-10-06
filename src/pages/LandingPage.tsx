@@ -99,6 +99,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, onSelectDe
                     src="/src/assets/images/routesetu_hero_bastar_1790916660025.jpg"
                     alt="Chitrakote Waterfall and pristine valley gorge in Bastar"
                     className="w-full h-full object-cover opacity-90 transition-transform duration-700 hover:scale-105"
+                    fetchPriority="high"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-stone-950/80 via-stone-950/20 to-transparent" />
@@ -262,6 +264,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, onSelectDe
                     src={dest.imageUrl}
                     alt={dest.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-md px-2 py-0.5 rounded-md font-mono text-[11px] font-semibold text-stone-800 shadow-xs">

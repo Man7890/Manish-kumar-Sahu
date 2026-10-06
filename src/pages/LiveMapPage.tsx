@@ -76,6 +76,8 @@ export const LiveMapPage: React.FC<LiveMapPageProps> = ({
                 src={selectedDest.imageUrl}
                 alt={selectedDest.name}
                 className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
               />
               <div className="absolute top-2 right-2 bg-black/75 backdrop-blur-xs text-white text-[11px] font-mono px-2 py-0.5 rounded">

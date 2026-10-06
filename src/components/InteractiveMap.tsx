@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { Destination, CrowdStatus } from '../types';
 import { CrowdMeter } from './CrowdMeter';
@@ -26,10 +26,10 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
   const [activeDest, setActiveDest] = useState<Destination | null>(null);
 
   // Filtered list
-  const filteredDestinations = destinations.filter((d) => {
-    if (filter === 'all') return true;
-    return d.crowdStatus === filter;
-  });
+  const filteredDestinations = useMemo(
+    () => destinations.filter((d) => filter === 'all' || d.crowdStatus === filter),
+    [destinations, filter]
+  );
 
   // Create custom DivIcon for a destination based on crowd status
   const createMarkerIcon = (dest: Destination, isSelected: boolean) => {

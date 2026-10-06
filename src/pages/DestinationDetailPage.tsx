@@ -62,6 +62,8 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
           src={destination.imageUrl}
           alt={destination.name}
           className="absolute inset-0 w-full h-full object-cover opacity-85"
+          fetchPriority="high"
+          decoding="async"
           referrerPolicy="no-referrer"
         />
         <div className="absolute inset-0 bg-linear-to-t from-stone-950 via-stone-950/40 to-transparent" />
