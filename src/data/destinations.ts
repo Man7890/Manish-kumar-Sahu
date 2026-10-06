@@ -1,4 +1,8 @@
 import { Destination, CrowdStatus } from '../types';
+import heroImage from '../assets/images/routesetu_hero_bastar_1790916660025.jpg';
+import tamraImage from '../assets/images/tamra_ghoomar_valley_1790916687188.jpg';
+import cavesImage from '../assets/images/kanger_valley_caves_1790916700573.jpg';
+import craftsImage from '../assets/images/bastar_tribal_crafts_1790916674043.jpg';
 
 export const CROWD_STATUS_THRESHOLDS = {
   LOW: 35,
@@ -38,7 +42,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '07:00',
     bestEndHour: '10:30',
     averageCostInr: 150,
-    imageUrl: '/src/assets/images/routesetu_hero_bastar_1790916660025.jpg',
+    imageUrl: heroImage,
     tags: ['Waterfalls', 'Nature', 'Photography', 'River Gorge'],
     localOpportunities: [
       'Gond tribal boatmen collective',
@@ -109,7 +113,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '08:00',
     bestEndHour: '12:00',
     averageCostInr: 60,
-    imageUrl: '/src/assets/images/tamra_ghoomar_valley_1790916687188.jpg',
+    imageUrl: tamraImage,
     tags: ['Waterfalls', 'Nature', 'Birding', 'Hiking'],
     localOpportunities: [
       'Murai tribal homestay network in nearby hamlets',
@@ -170,7 +174,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '08:30',
     bestEndHour: '12:30',
     averageCostInr: 50,
-    imageUrl: '/src/assets/images/tamra_ghoomar_valley_1790916687188.jpg',
+    imageUrl: tamraImage,
     tags: ['Waterfalls', 'Scenic Canyon', 'Photography', 'Quiet'],
     localOpportunities: [
       'Local eco-patrol youth cooperative',
@@ -231,7 +235,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '08:00',
     bestEndHour: '10:30',
     averageCostInr: 120,
-    imageUrl: '/src/assets/images/routesetu_hero_bastar_1790916660025.jpg',
+    imageUrl: heroImage,
     tags: ['Waterfalls', 'National Park', 'Forest Trails'],
     localOpportunities: [
       'Forest department licensed tribal guides',
@@ -292,7 +296,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '09:00',
     bestEndHour: '13:00',
     averageCostInr: 80,
-    imageUrl: '/src/assets/images/tamra_ghoomar_valley_1790916687188.jpg',
+    imageUrl: tamraImage,
     tags: ['Waterfalls', 'Rapids', 'Forest Walk', 'Low Crowd'],
     localOpportunities: [
       'Community eco-trek guides from Netanar village',
@@ -353,7 +357,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '08:00',
     bestEndHour: '10:00',
     averageCostInr: 150,
-    imageUrl: '/src/assets/images/kanger_valley_caves_1790916700573.jpg',
+    imageUrl: cavesImage,
     tags: ['Caves & Geology', 'Wildlife', 'Subterranean', 'Adventure'],
     localOpportunities: [
       'Certified speleology cave guides',
@@ -424,7 +428,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '09:00',
     bestEndHour: '13:00',
     averageCostInr: 100,
-    imageUrl: '/src/assets/images/kanger_valley_caves_1790916700573.jpg',
+    imageUrl: cavesImage,
     tags: ['Caves & Geology', 'Adventure', 'Offbeat', 'Photography'],
     localOpportunities: [
       'Gond elder cave navigators',
@@ -485,7 +489,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '08:30',
     bestEndHour: '12:00',
     averageCostInr: 90,
-    imageUrl: '/src/assets/images/kanger_valley_caves_1790916700573.jpg',
+    imageUrl: cavesImage,
     tags: ['Caves & Geology', 'Scenic Hill', 'Peaceful'],
     localOpportunities: [
       'Forest guide escort service',
@@ -546,7 +550,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '10:00',
     bestEndHour: '16:00',
     averageCostInr: 100,
-    imageUrl: '/src/assets/images/bastar_tribal_crafts_1790916674043.jpg',
+    imageUrl: craftsImage,
     tags: ['Tribal Culture', 'Handicrafts', 'Artisan Workshop', 'Fair Trade'],
     localOpportunities: [
       'Direct-to-artisan Dokra bronze purchasing (100% money to maker)',
@@ -607,7 +611,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '09:30',
     bestEndHour: '15:30',
     averageCostInr: 120,
-    imageUrl: '/src/assets/images/bastar_tribal_crafts_1790916674043.jpg',
+    imageUrl: craftsImage,
     tags: ['Tribal Culture', 'Handicrafts', 'Homestays', 'Rural Experience'],
     localOpportunities: [
       'Certified rural eco-homestays with home-cooked organic meals',
@@ -668,7 +672,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '06:30',
     bestEndHour: '09:00',
     averageCostInr: 50,
-    imageUrl: '/src/assets/images/routesetu_hero_bastar_1790916660025.jpg',
+    imageUrl: heroImage,
     tags: ['Heritage', 'Culture', 'Architecture', 'Sacred Rivers'],
     localOpportunities: [
       'Prasadam made with indigenous brown rice & jaggery',
@@ -729,7 +733,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '08:00',
     bestEndHour: '11:30',
     averageCostInr: 40,
-    imageUrl: '/src/assets/images/routesetu_hero_bastar_1790916660025.jpg',
+    imageUrl: heroImage,
     tags: ['Heritage', 'Stone Carvings', 'Archaeology', 'Quiet Gardens'],
     localOpportunities: [
       'Archaeological guide volunteers from Barsur college',
@@ -790,7 +794,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '16:30',
     bestEndHour: '19:00',
     averageCostInr: 60,
-    imageUrl: '/src/assets/images/routesetu_hero_bastar_1790916660025.jpg',
+    imageUrl: heroImage,
     tags: ['Lake', 'Sunset Views', 'Boating', 'Birding'],
     localOpportunities: [
       'Solar-powered pedal boat rides managed by municipal fisherfolk union',
@@ -851,7 +855,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     bestStartHour: '10:00',
     bestEndHour: '14:00',
     averageCostInr: 80,
-    imageUrl: '/src/assets/images/bastar_tribal_crafts_1790916674043.jpg',
+    imageUrl: craftsImage,
     tags: ['Tribal Culture', 'Market', 'Local Food', 'Traditional Trade'],
     localOpportunities: [
       'Pure direct trade with forest tribal gatherers for tamarind & spices',

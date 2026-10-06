@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Compass, Activity, Zap, Leaf, Shield, Users, Sparkles, TrendingDown, Clock, CheckCircle2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { CrowdMeter } from '../components/CrowdMeter';
+import heroImage from '../assets/images/routesetu_hero_bastar_1790916660025.jpg';
 
 interface LandingPageProps {
   onNavigate: (tab: string) => void;
@@ -96,7 +97,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, onSelectDe
               <div className="relative rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-white">
                 <div className="relative h-64 sm:h-72 overflow-hidden bg-stone-900">
                   <img
-                    src="/src/assets/images/routesetu_hero_bastar_1790916660025.jpg"
+                    src={heroImage}
                     alt="Chitrakote Waterfall and pristine valley gorge in Bastar"
                     className="w-full h-full object-cover opacity-90 transition-transform duration-700 hover:scale-105"
                     fetchPriority="high"
